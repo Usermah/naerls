@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAERLS Membership Registration</title>
+
+<link rel="icon" type="image/x-icon" href="../abu.ico">
+
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>NAERLS ADOPTED VILLAGE COOPERATIVES UNION</h1>
+    <p class="subtitle">Ahmadu Bello University, Zaria - Membership Registration</p>
+
+    <form id="regForm" action="../php/process_registration.php" method="POST" enctype="multipart/form-data">
+
+        <!-- PERSONAL DETAILS -->
+        <div class="card">
+            <h2>Personal Details</h2>
+            <div class="grid">
+                <input type="text" name="first_name" placeholder="First Name" required>
+                <input type="text" name="surname" placeholder="Surname" required>
+                <input type="text" name="middle_name" placeholder="Middle Name">
+                <input type="text" name="cooperative_name" placeholder="Cooperative Name" required>
+
+
+                <select name="gender" required>
+                    <option value="">Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                </select>
+
+                <!-- <input type="text" name="state_origin" placeholder="State of Origin">
+                <input type="text" name="lga" placeholder="Local Government Area">
+                <input type="text" name="ward" placeholder="Ward"> -->
+                <select name="state_origin" id="state" required>
+                    <option value="">Select State</option>
+                </select>
+
+                <select name="lga" id="lga" required>
+                    <option value="">Select LGA</option>
+                </select>
+
+                <select name="ward" id="ward" required>
+                    <option value="">Select Ward</option>
+                </select>
+
+
+
+                <input type="date" name="dob">
+                <input type="text" name="phone" placeholder="Phone Number">
+
+
+<input type="text" name="nin" id="nin" placeholder="NIN Number (11 digits)" maxlength="11" required>
+<small id="ninError" style="color:red; display:none;">NIN must be exactly 11 digits</small>
+
+
+
+                <input type="email" name="email" placeholder="Email Address">
+                <input type="text" name="disability" placeholder="Disability (if any)">
+                <textarea name="address" placeholder="Residential Address"></textarea>
+            </div>
+        </div>
+
+        <!-- FARM DETAILS -->
+        <div class="card">
+            <h2>Farm Details</h2>
+            <div class="grid">
+                <input type="text" name="farm_location" placeholder="Farm Location">
+                <input type="text" name="farm_size" placeholder="Farm Size (e.g. 2 Hectares)">
+                <input type="text" name="longitude" id="longitude" placeholder="Longitude" readonly>
+                <input type="text" name="latitude" id="latitude" placeholder="Latitude" readonly>
+                <input type="text" name="crops" placeholder="Crops Planted & Harvested">
+
+
+            </div>
+        </div>
+
+        <!-- CLUSTER LEADER -->
+        <div class="card">
+            <h2>Cluster Leader Information</h2>
+            <input type="text" name="cluster_leader" placeholder="Cluster Leader Name">
+        </div>
+
+        <!-- NEXT OF KIN -->
+        <div class="card">
+            <h2>Next of Kin</h2>
+            <div class="grid">
+                <input type="text" name="nok_first_name" placeholder="First Name">
+                <input type="text" name="nok_surname" placeholder="Surname">
+                <input type="text" name="nok_middle_name" placeholder="Middle Name">
+                <input type="text" name="nok_relationship" placeholder="Relationship">
+                <input type="text" name="nok_phone" placeholder="Phone Number">
+                <textarea name="nok_address" placeholder="Address"></textarea>
+            </div>
+        </div>
+
+        <!-- DOCUMENTS -->
+        <div class="card">
+            <h2>Documentation Upload</h2>
+            <label>Passport Photograph</label>
+            <input type="file" name="id_card_photo" required>
+        </div>
+
+
+<div class="card">
+        <h2>Service Options</h2>
+
+    <label>
+        <input type="radio" name="service_type" value="id_only" checked>
+        ID Card Only — ₦1,500
+        <input type="radio" name="service_type" value="id_plus_loan">
+        ID Card + Input Loan — ₦4,500
+    </label>
+
+</div>
+
+
+
+        <!-- DECLARATION -->
+        <div class="card declaration">
+            <label class="checkbox-label">
+                <input type="checkbox" id="declaration">
+                <span>I declare that the information provided is true and correct.</span>
+            </label>
+        </div>
+
+
+
+    <button type="button" class="pay-btn" onclick="payWithPaystack()">Proceed to Payment & Register</button>
+    </form>
+</div>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<!-- <script src="script.js"></script> -->
+<script src="../script.js" defer></script>
+
+
+<script>
+window.onload = function() {
+    // Prevent cached form data
+    if (window.history.replaceState) {
+        window.history.replaceState(null, null, window.location.href);
+    }
+    // Clear form fields
+    document.getElementById("regForm").reset();
+};
+</script>
+
+</body>
+</html>
