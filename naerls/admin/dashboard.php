@@ -1,7 +1,7 @@
 <?php
 session_start();
 if(!isset($_SESSION['admin_id'])) {
-    header("Location: ../html/login.html");
+    header("Location: ../login.html");
     exit;
 }
 
@@ -27,7 +27,7 @@ $members = $conn->query("SELECT * FROM members ORDER BY created_at DESC");
 
 <div class="container">
     <h1>Admin Dashboard</h1>
-    <p><a href="../php/logout.php" class="logout-btn">Logout</a></p>
+    <p><a href="../logout.php" class="logout-btn">Logout</a></p>
 
     <!-- STAT CARDS -->
     <div class="admin-cards">

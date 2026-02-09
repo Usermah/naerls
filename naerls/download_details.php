@@ -1,9 +1,11 @@
 <?php
 session_start();
-require('fpdf.php');
-
 $conn = new mysqli("localhost","root","","naerls_union");
 if($conn->connect_error) die("Database error");
+
+// Rest of your code...
+require('fpdf.php');
+
 
 if(!isset($_SESSION['id'])){
     die("Unauthorized access");

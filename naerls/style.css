@@ -139,6 +139,9 @@ label {
     text-align: center;
     font-size: 14px;
 }
+.checkbox-label {
+    margin-bottom: 10px;
+}
 
 /* Dashboard Info Layout */
 .info-grid {
@@ -218,7 +221,7 @@ label {
     }
 }
 
-
+/* Admin Dashboard card */
 .admin-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -265,6 +268,7 @@ label {
 }
 
 
+/*table of admin */
 .table-wrapper {
     overflow-x: auto;
     background: white;
@@ -335,16 +339,6 @@ label {
     background: #074173;
 }
 
-/* Mobile Responsive */
-@media (max-width: 768px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-    textarea {
-        grid-column: span 1;
-    }
-}
-
 
 .download-btn {
     display: inline-block;
@@ -375,6 +369,7 @@ label {
     background: darkgreen;
 }
 
+
 .success-box {
     text-align: center;
     padding: 40px;
@@ -397,4 +392,14 @@ label {
 
 .success-box button:hover {
     background: #002b5c;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    textarea {
+        grid-column: span 1;
+    }
 }

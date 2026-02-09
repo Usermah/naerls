@@ -2,25 +2,22 @@
 <html>
 <head>
     <title>User Registration</title>
-    <link rel="icon" type="image/x-icon" href="../abu.ico">
-    <link rel="stylesheet" href="../style.css">
-</head>
-<script>
+    <link rel="icon" type="image/x-icon" href="abu.ico">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
 function togglePassword(fieldId) {
     const field = document.getElementById(fieldId);
     field.type = field.type === "password" ? "text" : "password";
 }
 </script>
-
+</head>
 <body>
-    <h1>NAERLS ADOPTED VILLAGE COOPERATIVES UNION</h1>
-    <p class="subtitle">Ahmadu Bello University, Zaria - Membership Registration</p>
-
 
 <div class="auth-box">
     <h2>Create Account</h2>
 
-    <form action="../php/register.php" method="POST">
+    <form action="register.php" method="POST">
         <input type="text" name="username" placeholder="Username" required>
         <input type="email" name="email" placeholder="Email Address" required>
 
@@ -35,7 +32,6 @@ function togglePassword(fieldId) {
 
     <p>Already have an account? <a href="login.html">Login here</a></p>
 </div>
-
 
 </body>
 </html>

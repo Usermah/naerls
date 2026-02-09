@@ -5,7 +5,7 @@ if($conn->connect_error) die("DB error");
 
 // Only admin
 if(!isset($_SESSION['admin_id'])){
-    header("Location: ../html/login.html");
+    header("Location: ../login.html");
     exit;
 }
 
@@ -88,6 +88,8 @@ $data = $result->fetch_assoc();
     <div style="margin-top:20px;">
         <a href="dashboard.php" class="btn">Back to Dashboard</a>
     </div>
+
+    
 </div>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <?php
 session_start();
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
 
 $conn = new mysqli("localhost", "root", "", "naerls_union");
 if ($conn->connect_error) {
@@ -16,12 +16,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $reference = $_POST['payment_reference'];
 
-    //PAYSTACK VERIFICATION
-    $secretKey = "sk_test_6abbc63d39dadb203db8f8f2557c1b305ab8c085"; // replace later
+    // 🔐 PAYSTACK VERIFICATION
+    $secretKey = "sk_test_6abbc63d39dadb203db8f8f2557c1b305ab8c085"; // 
 
     $ch = curl_init();
     curl_setopt_array($ch, [
-        CURLOPT_URL => "https://api.paystack.co/transaction/verify/" . rawurlencode($reference),
+        CURLOPT_URL => "https://api.paystack.co/transaction/verify/" . rawurlencode($reference),  //"https://checkout.flutterwave.com/v3.js
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_HTTPHEADER => [
             "Authorization: Bearer " . $secretKey,
@@ -56,12 +56,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die("Transaction not successful: " . $result->data->status);
     }
 
-    //SAFE FORM DATA
+    // ================= SAFE FORM DATA =================
     $reg_number = "NAERLS-" . rand(10000,99999);
 
     $email = filter_var($_POST['email'] ?? '', FILTER_SANITIZE_EMAIL);
 
-    // CHECK EMAIL MATCH
+    // ✅ CHECK EMAIL MATCH
     if ($result->data->customer->email !== $email) {
         die("Payment email does not match form email.");
     }
@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $service_type = $_POST['service_type'] ?? 'id_only';
     $expected_amount = ($service_type === 'id_plus_loan') ? 450000 : 150000;
 
-    // CHECK AMOUNT MATCHES SERVICE
+    // ✅ CHECK AMOUNT MATCHES SERVICE
     if ($result->data->amount != $expected_amount) {
         die("Payment amount does not match selected service.");
     }
@@ -105,30 +105,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nok_address      = $_POST['nok_address'] ?? '';
     $nok_phone        = $_POST['nok_phone'] ?? '';
 
-// FILE UPLOADS
-$uploadDir = __DIR__ . "/../uploads/";
-if (!is_dir($uploadDir)) {
-    mkdir($uploadDir, 0777, true);
-}
-
-$id_card_photo = null;
-
-if(isset($_FILES['id_card_photo']) && $_FILES['id_card_photo']['error'] === 0) {
-
-    $ext = pathinfo($_FILES['id_card_photo']['name'], PATHINFO_EXTENSION);
-    $id_card_photo = time() . "_idcard." . $ext;
-
-    if(move_uploaded_file($_FILES['id_card_photo']['tmp_name'], $uploadDir . $id_card_photo)) {
-        // success
-    } else {
-        die("Failed to move uploaded file.");
+    // FILE UPLOADS
+    $uploadDir = "uploads/";
+    $id_card_photo = basename($_FILES['id_card_photo']['name'] ?? '');
+    if ($id_card_photo && $_FILES['id_card_photo']['tmp_name']) {
+        move_uploaded_file($_FILES['id_card_photo']['tmp_name'], $uploadDir . $id_card_photo);
     }
-
-} else {
-    die("File upload error code: " . $_FILES['id_card_photo']['error']);
-}
-
-
 
     $payment_status = "Paid";
 
@@ -156,7 +138,7 @@ if(isset($_FILES['id_card_photo']) && $_FILES['id_card_photo']['error'] === 0) {
     }
 
 } else {
-    header("Location: ../html/register.html");
+    header("Location: register.html");
     exit();
 }
 ?>

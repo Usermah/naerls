@@ -16,7 +16,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
     $stmt->store_result();
 
     if($stmt->num_rows > 0){
-        die("Username or email already exists! <a href='../html/registration.html'>Go back</a>");
+        die("Username or email already exists! <a href='register.html'>Go back</a>");
     }
 
     // Insert new user
@@ -25,7 +25,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     if($stmt->execute()){
         $_SESSION['id'] = $stmt->insert_id;
-        header("Location: ../html/register.html");
+        header("Location: form_registration.html");
         exit;
     } else {
         die("Registration failed: ".$stmt->error);

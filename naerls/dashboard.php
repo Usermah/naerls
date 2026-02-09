@@ -4,7 +4,7 @@ $conn = new mysqli("localhost","root","","naerls_union");
 if($conn->connect_error) die("Database error");
 
 if(!isset($_SESSION['id'])){
-    header("Location: ../html/login.html");
+    header("Location: login.html");
     exit;
 }
 
@@ -28,8 +28,8 @@ $data = $result->fetch_assoc();
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>User Dashboard - NAERLS Union</title>
-<link rel="stylesheet" href="../style.css">
-<link rel="icon" type="image/x-icon" href="../abu.ico">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/x-icon" href="abu.ico">
 </head>
 <body>
 
@@ -89,12 +89,12 @@ $data = $result->fetch_assoc();
 
     <!-- DOCUMENTS -->
     <div class="card">
-        <h2>Uploaded ID Card image</h2>
+        <h2>Uploaded ID Card</h2>
         <div class="center">
             <?php if(!empty($data['id_card_photo'])): ?>
-                <img src="../uploads/<?= $data['id_card_photo'] ?>" class="id-photo">
+                <img src="uploads/<?= $data['id_card_photo'] ?>" class="id-photo">
             <?php else: ?>
-                <p>No ID card image uploaded</p>
+                <p>No ID card uploaded</p>
             <?php endif; ?>
         </div>
     </div>
@@ -107,19 +107,15 @@ $data = $result->fetch_assoc();
             <div><span>Registration Date</span><strong><?= $data['created_at'] ?></strong></div>
         </div>
     </div>
-
-    <!-- <div class="card center">
-        <a href="../php/logout.php" class="logout-btn">Logout</a>
-    </div> -->
-
-    <div class="card center">
-        <a href="../php/download_details.php" class="btn download-btn">Download My Details</a>
-        <a href="../php/logout.php" class="logout-btn">Logout</a>
+ <div class="card center">
+        <a href="download_details.php" class="btn download-btn">Download My Details</a>
+        
+        <a href="logout.php" class="logout-btn">Logout</a>
     </div>
-
+    <!-- <div class="card center">
+        <a href="logout.php" class="logout-btn">Logout</a>
+    </div> -->
 </div>
 
 </body>
 </html>
-
-

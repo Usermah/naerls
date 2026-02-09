@@ -29,12 +29,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             if (!empty($hashedPassword) && password_verify($password, $hashedPassword)) {
                 $_SESSION['id'] = $id;
-                header("Location: ../html/dashboard.php");
+                header("Location: dashboard.php");
                 exit;
             }
         }
 
-        die("Invalid username/email or password <a href='../html/login.html'>Try again</a>");
+        die("Invalid username/email or password <a href='login.html'>Try again</a>");
     }
 
     // ================= ADMIN LOGIN =================
@@ -54,12 +54,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             if (!empty($hashedPassword) && password_verify($password, $hashedPassword)) {
                 $_SESSION['admin_id'] = $id;
-                header("Location: ../admin/dashboard.php");
+                header("Location: admin/dashboard.php");
                 exit;
             }
         }
 
-        die("Invalid admin credentials <a href='../html/login.html'>Try again</a>");
+        die("Invalid admin credentials <a href='login.html'>Try again</a>");
     }
 }
 ?>
